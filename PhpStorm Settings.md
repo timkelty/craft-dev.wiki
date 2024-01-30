@@ -1,15 +1,42 @@
-- `PHP -> Composer`
-    - uncheck `Add packages as libraries` [^1]
-- `PHP -> Debug`
-    - remove `9000` from `Xdebug -> Debug port`
-    - uncheck `Force break at first line when no path mapping specified`
-    - uncheck `Force break at first line when a script is outside the project`
+# PhpStorm Settings
 
-[^1]: ![CleanShot 2024-01-25 at 10 25 49@2x](https://github.com/timkelty/craft-dev/assets/18329/6ffbd5b0-97e6-414a-bbc8-593c8ee448bd)
+## `PHP -> Composer`
 
+- uncheck `Add packages as libraries` 
 
-![CleanShot 2024-01-25 at 10 26 38@2x](https://github.com/timkelty/craft-dev/assets/18329/79e554d7-9b92-46b4-99ad-0dc649627d0b)
-![CleanShot 2024-01-25 at 10 30 02@2x](https://github.com/timkelty/craft-dev/assets/18329/97426d91-da5c-4783-9ea2-a8294201733b)
-![CleanShot 2024-01-25 at 10 25 40@2x](https://github.com/timkelty/craft-dev/assets/18329/62de99a0-1e7d-4efc-99f4-59b890c294cc)
-![CleanShot 2024-01-25 at 10 24 57@2x](https://github.com/timkelty/craft-dev/assets/18329/203a364d-fa9e-48d1-b2e5-ac2f3c6a4a52)
-![CleanShot 2024-01-25 at 10 24 41@2x](https://github.com/timkelty/craft-dev/assets/18329/1ab285ff-2c5a-4c24-8a2e-814afd350eec)
+![php-composer.png](assets%2Fphp-composer.png)
+
+## `PHP -> Debug`
+
+- remove `9000` from `Xdebug -> Debug port` (optional)
+  - 9000 is no longer the default port for Xdebug and often conflicts with other services.
+- uncheck `Force break at first line when no path mapping specified` (optional)
+- uncheck `Force break at first line when a script is outside the project` (optional)
+
+![php-debug.png](assets%2Fphp-debug.png)
+
+## `PHP -> Servers -> Path Mappings`
+
+- For your _additional_ project roots (i.e. composer packages):
+  - Absolute path on the server: `/tmp/packages/<package-name>`, e.g. `/tmp/packages/craft-4`
+
+![php-servers-default.png](assets%2Fphp-servers-default.png)
+![php-servers-bref.png](assets%2Fphp-servers-bref.png)
+
+## `PHP -> Directories`
+
+- Ensure `vendor` is marked as `Excluded` for each of your _additional_ project roots (i.e. composer packages).
+
+![directories.png](assets%2Fdirectories.png)
+
+## `Languages & Frameworks -> JavaScript -> Libraries`
+
+- Add an entry and include the root of each of your _additional_ project roots (i.e. composer packages).
+
+![javascript-libraries.png](assets%2Fjavascript-libraries.png)
+
+## `PHP -> Include Path`
+
+- Ensure this is **empty**. If not, remove all entries.
+
+![php.png](assets%2Fphp.png)
